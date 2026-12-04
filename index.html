@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="Love Cam — kamera interaktif dengan pelacakan tangan dan efek AR real-time.">
+  <title>Love Cam — Live AR Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Love Cam home">
+        <span class="brand-mark">♡</span>
+        <span>LOVE<span class="brand-light">CAM</span></span>
+        <span class="brand-tag">LIVE AR STUDIO</span>
+      </a>
+      <div class="top-status">
+        <span class="live-dot" id="liveDot"></span>
+        <span id="connectionLabel">CAMERA OFF</span>
+      </div>
+    </header>
+
+    <section class="intro" id="top">
+      <div>
+        <p class="eyebrow">A LITTLE MAGIC, RIGHT IN YOUR CAMERA</p>
+        <h1>Make a moment<br><span>feel like magic.</span></h1>
+        <p class="intro-copy">Angkat tangan, tunjukkan gestur, dan biarkan efeknya muncul secara langsung.</p>
+      </div>
+      <div class="intro-stamp" aria-hidden="true">
+        <span>✦</span>
+        <small>REAL TIME<br>GESTURE FX</small>
+      </div>
+    </section>
+
+    <section class="studio-grid" aria-label="Kamera dan kontrol efek">
+      <div class="camera-column">
+        <div class="camera-card" id="cameraCard" data-mode="none">
+          <div class="camera-topline">
+            <span class="camera-label"><span class="tiny-live"></span> LIVE PREVIEW</span>
+            <span class="camera-resolution" id="resolutionLabel">WAITING FOR CAMERA</span>
+          </div>
+          <div class="stage" id="stage">
+            <video id="cameraVideo" playsinline muted></video>
+            <canvas id="outputCanvas" aria-label="Tampilan kamera dengan efek visual"></canvas>
+            <div class="welcome-layer" id="welcomeLayer">
+              <div class="welcome-orbit orbit-a"></div>
+              <div class="welcome-orbit orbit-b"></div>
+              <div class="welcome-heart">♡</div>
+              <p class="welcome-title">Your camera, but magical.</p>
+              <p class="welcome-note">Izinkan akses kamera untuk mulai menggunakan efek.</p>
+              <div class="welcome-actions">
+                <button class="primary-button" id="startCameraButton" type="button"><span>✦</span> START CAMERA</button>
+                <button class="ghost-button" id="demoButton" type="button">TRY DEMO</button>
+              </div>
+              <p class="privacy-note"><span>◈</span> Kamera diproses langsung di browser perangkat ini.</p>
+            </div>
+            <div class="error-layer" id="errorLayer" hidden>
+              <div class="error-icon">!</div>
+              <strong id="errorTitle">Camera unavailable</strong>
+              <p id="errorMessage">Periksa izin kamera lalu coba lagi.</p>
+              <button class="small-retry" id="retryButton" type="button">TRY AGAIN</button>
+            </div>
+            <div class="hud" id="hud" hidden>
+              <div class="hud-line"><span id="fpsLabel">FPS --</span><span id="handsLabel">HANDS 0</span></div>
+              <div class="hud-active" id="activeLabel">ACTIVE: NONE</div>
+              <div class="gesture-tags" id="gestureTags"></div>
+            </div>
+            <div class="mask-preview" id="maskPreview" hidden>
+              <span class="mask-caption">TRACK MAP</span>
+              <canvas id="maskCanvas" width="140" height="84"></canvas>
+            </div>
+            <div class="stage-bottom-note" id="stageBottomNote" hidden>GESTURE TRACKING <span>•</span> MOVE YOUR HANDS</div>
+          </div>
+          <div class="camera-footer">
+            <div class="camera-footer-left"><span class="pulse-ring"></span><span id="footerStatus">Siap untuk memulai</span></div>
+            <div class="camera-footer-right"><span id="trackerStatus">TRACKER STANDBY</span></div>
+          </div>
+        </div>
+
+        <div class="quick-tips">
+          <div class="tip-icon">✧</div>
+          <div><strong>Quick tip</strong><p>Pastikan tangan terlihat jelas dan pencahayaan cukup agar gestur lebih mudah dikenali.</p></div>
+        </div>
+      </div>
+
+      <aside class="control-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">CONTROL ROOM</p><h2>Choose your vibe</h2></div>
+          <span class="panel-star">✳</span>
+        </div>
+
+        <div class="mode-list" role="group" aria-label="Pilih efek kamera">
+          <button class="mode-button selected" data-mode="auto" type="button">
+            <span class="mode-icon auto-icon">✦</span><span class="mode-copy"><strong>Auto gestures</strong><small>Effects follow your hands</small></span><span class="mode-arrow">↗</span>
+          </button>
+          <button class="mode-button" data-mode="rain" type="button">
+            <span class="mode-icon rain-icon">☂</span><span class="mode-copy"><strong>Story Rain</strong><small>Moody cinematic rain</small></span><span class="mode-arrow">↗</span>
+          </button>
+          <button class="mode-button" data-mode="love" type="button">
+            <span class="mode-icon love-icon">♥</span><span class="mode-copy"><strong>Love Hearts</strong><small>Floating glossy hearts</small></span><span class="mode-arrow">↗</span>
+          </button>
+          <button class="mode-button" data-mode="fireworks" type="button">
+            <span class="mode-icon fire-icon">✺</span><span class="mode-copy"><strong>Fireworks</strong><small>Colorful celebration bursts</small></span><span class="mode-arrow">↗</span>
+          </button>
+          <button class="mode-button" data-mode="laser" type="button">
+            <span class="mode-icon laser-icon">⌁</span><span class="mode-copy"><strong>Laser Show</strong><small>Neon beams & glow trails</small></span><span class="mode-arrow">↗</span>
+          </button>
+        </div>
+
+        <div class="divider"></div>
+        <div class="setting-row">
+          <div><strong>Hand skeleton</strong><small>Show tracking landmarks</small></div>
+          <label class="switch"><input id="skeletonToggle" type="checkbox" checked><span class="slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <div><strong>Gesture labels</strong><small>Show detected gestures</small></div>
+          <label class="switch"><input id="labelsToggle" type="checkbox" checked><span class="slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <div><strong>Mirror camera</strong><small>Like a front-facing mirror</small></div>
+          <label class="switch"><input id="mirrorToggle" type="checkbox" checked><span class="slider"></span></label>
+        </div>
+
+        <div class="panel-actions">
+          <button class="action-button" id="snapshotButton" type="button" disabled><span>▣</span> SAVE PHOTO</button>
+          <button class="action-button stop-button" id="stopButton" type="button" disabled><span>Ⅱ</span> STOP</button>
+        </div>
+        <p class="panel-footnote">AUTO MODE: <b>✋ Rain</b> · <b>🤏 Love</b> · <b>👍 Fireworks</b> · <b>🤘 Laser</b></p>
+      </aside>
+    </section>
+
+    <section class="gesture-guide">
+      <div class="guide-title"><p class="eyebrow">GESTURE GUIDE</p><h2>Move your hands.<br><span>Change the scene.</span></h2></div>
+      <div class="guide-card"><span class="guide-emoji">✋</span><strong>Open palm</strong><small>Story Rain</small></div>
+      <div class="guide-card"><span class="guide-emoji">🤏</span><strong>Pinch / heart pose</strong><small>Love Hearts</small></div>
+      <div class="guide-card"><span class="guide-emoji">👍</span><strong>Thumbs up</strong><small>Fireworks</small></div>
+      <div class="guide-card"><span class="guide-emoji">🤘</span><strong>Rock sign</strong><small>Laser Show</small></div>
+    </section>
+
+    <footer class="page-footer"><span>LOVE CAM <b>✦</b> MADE FOR MOMENTS</span><span>Press 1–4 to change effects · ESC to stop camera</span></footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
